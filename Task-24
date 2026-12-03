@@ -1,0 +1,161 @@
+
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+};
+
+class BST {
+private:
+    Node* root;
+
+    Node* insertNode(Node* node, int value) {
+        if(node == NULL) {
+            Node* newNode = new Node;
+            newNode->data = value;
+            newNode->left = NULL;
+            newNode->right = NULL;
+
+            return newNode;
+        }
+
+        if(value < node->data) {
+            node->left = insertNode(node->left, value);
+        }
+        else if(value > node->data) {
+            node->right = insertNode(node->right, value);
+        }
+
+        return node;
+    }
+
+    void inorder(Node* node) {
+        if(node == NULL)
+            return;
+
+        inorder(node->left);
+        cout << node->data << " ";
+        inorder(node->right);
+    }
+
+    void preorder(Node* node) {
+        if(node == NULL)
+            return;
+
+        cout << node->data << " ";
+        preorder(node->left);
+        preorder(node->right);
+    }
+
+    void postorder(Node* node) {
+        if(node == NULL)
+            return;
+
+        postorder(node->left);
+        postorder(node->right);
+        cout << node->data << " ";
+    }
+
+    bool searchNode(Node* node, int value) {
+        if(node == NULL)
+            return false;
+
+        if(node->data == value)
+            return true;
+
+        if(value < node->data)
+            return searchNode(node->left, value);
+
+        return searchNode(node->right, value);
+    }
+
+public:
+    BST() {
+        root = NULL;
+    }
+
+    void insert(int value) {
+        root = insertNode(root, value);
+        cout << "Value inserted!";
+    }
+
+    void search(int value) {
+        if(searchNode(root, value))
+            cout << "Value found!";
+        else
+            cout << "Value not found!";
+    }
+
+    void displayInorder() {
+        cout << "Inorder: ";
+        inorder(root);
+    }
+
+    void displayPreorder() {
+        cout << "Preorder: ";
+        preorder(root);
+    }
+
+    void displayPostorder() {
+        cout << "Postorder: ";
+        postorder(root);
+    }
+};
+
+int main() {
+    BST tree;
+    int choice, value;
+
+    do {
+        cout << "\n\n===== BINARY SEARCH TREE =====";
+        cout << "\n1. Insert";
+        cout << "\n2. Search";
+        cout << "\n3. Inorder";
+        cout << "\n4. Preorder";
+        cout << "\n5. Postorder";
+        cout << "\n6. Exit";
+
+        cout << "\nEnter choice: ";
+        cin >> choice;
+
+        switch(choice) {
+
+            case 1:
+                cout << "Enter value: ";
+                cin >> value;
+                tree.insert(value);
+                break;
+
+            case 2:
+                cout << "Enter value to search: ";
+                cin >> value;
+                tree.search(value);
+                break;
+
+            case 3:
+                tree.displayInorder();
+                break;
+
+            case 4:
+                tree.displayPreorder();
+                break;
+
+            case 5:
+                tree.displayPostorder();
+                break;
+
+            case 6:
+                cout << "Program Ended!";
+                break;
+
+            default:
+                cout << "Invalid choice!";
+        }
+
+    } while(choice != 6);
+
+    return 0;
+}
